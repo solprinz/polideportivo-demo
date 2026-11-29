@@ -36,6 +36,7 @@ Toda la información que aparece en la demo es inventada. El código y la funcio
 - **Gestión de personal y configuración:** altas, bajas y edición de personas, tarifas y turnos.
 - **Datos en tiempo real:** lo que carga un usuario lo ve el otro al instante.
 - **Acceso con usuario y contraseña.**
+- **Descarga de horarios como imagen:** el cronograma semanal se exporta en PNG, listo para compartir con el equipo.
 
 ## Tecnologías
 

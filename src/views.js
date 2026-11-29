@@ -156,7 +156,9 @@ export function viewGrupo(S) {
     <div class="chip-container">${weeksOfCurrentMonth.map((wItem) => `<button class="chip ${wItem.id == currentActiveWeek.id ? "active" : ""}" data-a="selectWeek" data-id="${wItem.id}">${esc(wItem.name)} ${wItem.closed ? "🔒" : ""}</button>`).join("")}</div>
   </div>`;
 
+  h += `<div class="row noprint" style="justify-content: flex-end"><button class="pri" data-a="dlImg">⬇ Descargar imagen</button></div>`;
   h += `<div class="group-view-card">
+  
     <div class="group-header-banner">POLIDEPORTIVO — CRONOGRAMA ${currentActiveWeek.name.toUpperCase()} (${currentActiveWeek.month.toUpperCase()}) ${currentActiveWeek.closed ? "[CERRADO]" : ""}</div>
     <div class="group-subtitle">🏊TURNOS PILETA</div>
     <div class="sc"><table class="excel-table"><thead><tr><th>Turno / Horario</th>`;
@@ -225,7 +227,7 @@ export function viewResumen(S) {
     Rs = ws.map((w) => calc(S, w));
   let h = `<div class="card"><div class="mu" style="margin-bottom:6px;font-weight:600">SELECCIONAR MES PARA RESUMEN:</div>
     <div class="chip-container" style="margin-bottom:16px">${months.map((m) => `<button class="chip ${S.mf == m ? "active" : ""}" data-a="mf" data-m="${m}">${m}</button>`).join("")}</div>
-    <div class="sc"><table><thead><tr><th>Nombre</th>${ws.map((w) => `<th class="n">${esc(w.name)} ${w.closed ? "🔒" : ""}</th>`).join("")}<th class="n">TOTAL</th></tr></thead><tbody>`;
+   <div class="sc"><table class="res-table"><thead><tr><th>Nombre</th>${ws.map((w) => `<th class="n">${esc(w.name)} ${w.closed ? "🔒" : ""}</th>`).join("")}<th class="n">TOTAL</th></tr></thead><tbody>`;
   const col = ws.map(() => 0);
   let g = 0;
   ["P", "E"].forEach((t) => {

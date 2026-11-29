@@ -185,6 +185,65 @@ document.addEventListener("change", (e) => {
   }
 });
 
+const LIGHT =
+  "--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#cbd5e1;--ac:#7c3aed;--wk:#e0f2fe;--wk-hd:#7dd3fc;--we:#f3e8ff;--we-hd:#c4b5fd;--rain:#fee2e2;--bad:#dc2626;";
+
+async function exportSchedule(share) {
+  const src = document.querySelector(".group-view-card");
+  if (!src) return;
+  st("Generando imagen…");
+  try {
+    if (!window.html2canvas) {
+      await new Promise((ok, no) => {
+        const sc = document.createElement("script");
+        sc.src =
+          "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        sc.onload = ok;
+        sc.onerror = no;
+        document.head.appendChild(sc);
+      });
+    }
+    const box = document.createElement("div");
+    box.style.cssText =
+      "position:fixed;left:-99999px;top:0;width:max-content;background:#fff;" +
+      LIGHT;
+    const clone = src.cloneNode(true);
+    clone
+      .querySelectorAll(".sc")
+      .forEach((e) => (e.style.overflow = "visible"));
+    box.appendChild(clone);
+    document.body.appendChild(box);
+    box.querySelectorAll("*").forEach((el) => {
+      if (getComputedStyle(el).position === "sticky")
+        el.style.position = "static";
+    });
+    const canvas = await window.html2canvas(clone, {
+      scale: 2,
+      backgroundColor: "#ffffff",
+    });
+    box.remove();
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+    const w = week();
+    const name =
+      `horarios-${w.month}-${w.name}`.toLowerCase().replace(/\s+/g, "-") +
+      ".png";
+    const file = new File([blob], name, { type: "image/png" });
+    if (share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Horarios" });
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    st("✓ Imagen lista");
+  } catch (err) {
+    st(
+      err && err.name === "AbortError" ? "" : "⚠ No se pudo generar la imagen",
+    );
+  }
+}
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button");
   if (!t) return;

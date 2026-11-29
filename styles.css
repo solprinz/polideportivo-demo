@@ -507,3 +507,149 @@ footer a {
 footer a:hover {
   text-decoration: underline;
 }
+
+/* ===== Mobile: pantalla fija y tablas con scroll interno ===== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.sc {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.grid th:first-child,
+.grid td.sh,
+.excel-table th:first-child,
+.excel-table td.label-td,
+.liq-table .col-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+.excel-table td.label-td {
+  background: #fff;
+}
+.liq-table td.col-name {
+  background: var(--card);
+}
+@media (max-width: 640px) {
+  header {
+    padding: 12px 14px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  main {
+    padding: 12px;
+  }
+  .logo {
+    height: 36px;
+  }
+  .excel-table th:first-child,
+  .excel-table td.label-td {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+  }
+  .liq-table .col-name {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+  }
+}
+
+/* ===== Pestaña Personal ===== */
+input[data-a="pname"] {
+  width: 100%;
+  min-width: 200px;
+}
+select[data-a="ptype"] {
+  min-width: 170px;
+}
+#np {
+  flex: 1 1 200px;
+  min-width: 180px;
+}
+
+/* ===== Que las tarjetas respeten el ancho de la ventana ===== */
+main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.group-view-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.group-view-card .sc {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ===== Planilla editable: columnas más angostas en escritorio ===== */
+@media (min-width: 900px) {
+  .grid {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .grid td,
+  .grid th {
+    min-width: 0;
+    padding: 5px 6px;
+  }
+  .grid th:first-child,
+  .grid td.sh {
+    width: 130px;
+  }
+  .grid select {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .grid th button {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ===== Horarios semanales: columnas ajustadas en escritorio ===== */
+@media (min-width: 900px) {
+  .excel-table {
+    width: max-content;
+    max-width: 100%;
+  }
+  .excel-table th:first-child,
+  .excel-table td.label-td {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+  }
+  .excel-table th:not(:first-child),
+  .excel-table td:not(.label-td) {
+    width: clamp(80px, 9vw, 130px);
+    min-width: 0;
+    max-width: none;
+  }
+  .excel-table th,
+  .excel-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+
+/* ===== Resumen mensual: nombres fijos al deslizar ===== */
+.res-table th:first-child,
+.res-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 130px;
+  background: var(--card);
+  box-shadow: inset -1px 0 0 var(--bd);
+}
+.res-table th:first-child,
+.res-table tfoot td:first-child,
+.res-table tr.sep td:first-child {
+  background: var(--acb);
+}
